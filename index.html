@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一人暮らしの献立</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 id="main-title">一人暮らしの献立</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">トップ</a></li>
+                    <li><a href="#recipe-list" id="show-all-btn">レシピ一覧</a></li>
+                    <li><button id="show-favorites-btn" class="main-nav-btn">お気に入り</button></li>
+                    <li><button id="add-recipe-btn" class="main-nav-btn">レシピを追加</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div id="search-container">
+            <input type="text" id="search-bar" placeholder="料理名や材料で検索...">
+            <div class="sort-container">
+                <select id="sort-select">
+                    <option value="newest">新着順</option>
+                    <option value="popular">人気順</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="recipe-list">
+            <!-- レシピカードはここにJavaScriptで生成されます -->
+        </div>
+    </div>
+
+    <!-- レシピ詳細表示用のモーダル -->
+    <div class="modal-overlay" id="recipe-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close-btn">&times;</span>
+            <div id="recipe-detail-content">
+                <!-- レシピ詳細はここにJavaScriptで生成されます -->
+            </div>
+        </div>
+    </div>
+
+    <!-- レシピ追加用のモーダル -->
+    <div class="modal-overlay" id="add-recipe-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="add-modal-close-btn">&times;</span>
+            <form id="add-recipe-form">
+                <h3>新しいレシピを追加</h3>
+                <div class="form-group">
+                    <input type="text" id="new-recipe-title" placeholder="レシピ名" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="new-recipe-description" placeholder="レシピの説明" rows="3" required></textarea>
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <input type="text" id="new-recipe-time" placeholder="調理時間 (例: 15分)" required style="flex: 1;">
+                    <select id="new-recipe-difficulty" required style="flex: 1; padding: 8px;">
+                        <option value="" disabled selected>難易度を選択</option>
+                        <option value="簡単">簡単</option>
+                        <option value="普通">普通</option>
+                        <option value="難しい">難しい</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <h4>完成画像</h4>
+                    <div id="new-images-container">
+                        <!-- 完成画像入力欄はここにJavaScriptで生成されます -->
+                    </div>
+                    <button type="button" id="add-image-btn">完成画像を追加</button>
+                </div>
+                <h4>材料</h4>
+                <div id="new-ingredients-container">
+                    <!-- 材料入力欄はここにJavaScriptで生成されます -->
+                </div>
+                <button type="button" id="add-ingredient-btn">材料を追加</button>
+
+                <h4 style="margin-top: 20px;">作り方</h4>
+                <div id="new-instructions-container">
+                    <!-- 手順入力欄はここにJavaScriptで生成されます -->
+                </div>
+                <button type="button" id="add-instruction-btn">手順を追加</button>
+
+                <hr style="margin-top: 20px;">
+                <button type="submit">レシピを保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 画像拡大表示用のモーダル -->
+    <div class="modal-overlay" id="image-lightbox">
+        <span class="modal-close" id="lightbox-close-btn">&times;</span>
+        <img id="lightbox-image" src="" alt="拡大画像">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
